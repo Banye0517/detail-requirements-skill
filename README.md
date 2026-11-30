@@ -44,7 +44,7 @@ npx skills add https://github.com/Banye0517/detail-requirements-skill --skill de
 
 也可以 [下载 Skill 安装包](https://github.com/Banye0517/detail-requirements-skill/releases/latest/download/detail-requirements.zip)，完整解压后导入平台的技能管理器。手动安装说明见 [INSTALL.md](INSTALL.md)。
 
-**完整运行需要宿主具备联网检索、查看和获取图片、写入 Excel、交付文件的能力。**通用 Skill 结构可供支持该格式的平台识别，平台的权限、联网环境和安装机制仍会影响实际运行。只支持自定义指令的平台，可加载本包指令和资源作为工作流。当前尚未对每个智能体逐一实机验收。
+**完整运行需要宿主具备联网检索、查看和获取图片、写入 Excel、交付文件的能力；首次运行前请在宿主关联的浏览器中保持淘宝/天猫或京东登录态（日常挂着即可），智能体即可一站式自动检索国内官方旗舰店当季商详，无需运营手动找链接。**通用 Skill 结构可供支持该格式的平台识别，平台的权限、联网环境和安装机制仍会影响实际运行。只支持自定义指令的平台，可加载本包指令和资源作为工作流。当前尚未对每个智能体逐一实机验收。
 
 ## 日常只发名称和卖点
 
@@ -66,7 +66,7 @@ npx skills add https://github.com/Banye0517/detail-requirements-skill --skill de
 
 图片、文案和详情排版都在名单内选择。先找同类产品，再在名单内选择能解决同一设计问题的相邻品类。纸品、用品、洗护按实际品类选择参考。
 
-参考图必须取自商品详情或商品描述正文。逐张检查画面焦点、文字层级、留白、清晰度和对应任务。优先有明确热销依据的商品，无法核实具体销量时如实记录。访问受限或图片不足会标明缺口。
+参考图必须取自国内主流官方渠道（天猫官方旗舰店/天猫超市、京东自营官方旗舰店、淘宝官方企业店、有赞官方旗舰店）当季在售的商品详情或商品描述正文，禁用海外跨境站与非官方三方店。逐张检查画面焦点、文字层级、留白、清晰度和对应任务。优先按销量检索当季主力款，无法核实具体销量时如实记录。访问受限或图片不足会标明缺口。
 
 ## 前两个实际流程示例
 
@@ -117,7 +117,9 @@ agents/openai.yaml                支持该字段的平台显示中文名称
 assets/detail-request-template.xlsx  空白运营工单
 references/order-fields.md         工单字段与原表映射
 references/input-schema.md         导出器输入格式
+references/domestic-browser-sop.md 国内官方旗舰店一站式低频采集规范
 scripts/build_workbook.py          三图、图下链接及Excel导出
+scripts/stitch_detail_sheets.py    详情切片拼接、像素标尺图与9:16裁切
 examples/angus-beef/              正式示例：每屏三张详情参考图
 examples/wipes/                   正式示例：每屏三张详情参考图
 examples/angus-beef-wireframe/    安格斯牛肉脆线框试看，不覆盖正式工单
